@@ -29,12 +29,14 @@ class KeypleCardGenericCppLibConan(ConanFile):
 
     options = {
         "shared": [True, False],
-        "fPIC": [True, False]
+        "fPIC": [True, False],
+        "with_tests": [True, False]
     }
 
     default_options = {
         "shared": True,
-        "fPIC": True
+        "fPIC": True,
+        "with_tests": False
     }
 
     def export_sources(self):
@@ -81,3 +83,6 @@ class KeypleCardGenericCppLibConan(ConanFile):
         self.cpp_info.libs = ["keyplecardgenericcpplib"]
         self.cpp_info.set_property("cmake_file_name", "keyple-card-generic-cpp-lib")
         self.cpp_info.set_property("cmake_target_name", "Keyple::Card::Generic")
+
+    def package_id(self):
+        self.info.options.rm_safe("with_tests")
