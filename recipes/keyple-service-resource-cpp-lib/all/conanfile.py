@@ -12,6 +12,7 @@ import os
 
 from conan import ConanFile
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
+from conan.tools.env import VirtualRunEnv
 from conan.tools.files import apply_conandata_patches, copy, export_conandata_patches, get
 
 
@@ -29,12 +30,14 @@ class KeypleServiceResourceCppLibConan(ConanFile):
 
     options = {
         "shared": [True, False],
-        "fPIC": [True, False]
+        "fPIC": [True, False],
+        "with_tests": [True, False]
     }
 
     default_options = {
         "shared": True,
-        "fPIC": True
+        "fPIC": True,
+        "with_tests": False
     }
 
     def export_sources(self):
@@ -56,7 +59,7 @@ class KeypleServiceResourceCppLibConan(ConanFile):
         cmake_layout(self)
 
     def requirements(self):
-        self.requires("keyple-service-cpp-lib/[~3.4.1]", transitive_headers=True)
+        self.requires("keyple-service-cpp-lib/[~3.4.2]", transitive_headers=True)
         # keyple-service-cpp-lib is a shared library, so Conan does not
         # propagate its own dependencies' libs transitively by default (its
         # consumers are only expected to need the shared lib itself). This
@@ -68,8 +71,11 @@ class KeypleServiceResourceCppLibConan(ConanFile):
     def generate(self):
         tc = CMakeToolchain(self)
         tc.variables["LIBRARY_TYPE"] = "SHARED" if self.options.shared else "STATIC"
+        tc.variables["BUILD_TESTING"] = bool(self.options.with_tests)
         tc.generate()
         CMakeDeps(self).generate()
+        if self.options.with_tests:
+            VirtualRunEnv(self).generate()
 
     def build(self):
         cmake = CMake(self)
@@ -85,3 +91,6 @@ class KeypleServiceResourceCppLibConan(ConanFile):
         self.cpp_info.libs = ["keypleserviceresourcecpplib"]
         self.cpp_info.set_property("cmake_file_name", "keyple-service-resource-cpp-lib")
         self.cpp_info.set_property("cmake_target_name", "Keyple::Service::Resource")
+
+    def package_id(self):
+        self.info.options.rm_safe("with_tests")
