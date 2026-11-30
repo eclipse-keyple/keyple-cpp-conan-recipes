@@ -1,4 +1,4 @@
 sources:
-  "2.6.4":
-    url: "https://github.com/eclipse-keyple/keyple-plugin-pcsc-cpp-lib/archive/refs/tags/2.6.4.tar.gz"
-    sha256: "9a795666129ba140a574556945cc7f971873216494888209ca5578c13b9300a7"
+  "2.6.5":
+    url: "https://github.com/eclipse-keyple/keyple-plugin-pcsc-cpp-lib/archive/refs/tags/2.6.5.tar.gz"
+    sha256: "fe9a713b1c90ba0666d1ef616c4598006467a2e43a71d98cdb5bcbdb48ca7b9e"
