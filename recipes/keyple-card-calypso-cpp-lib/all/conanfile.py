@@ -82,7 +82,7 @@ class KeypleCardCalypsoCppLibConan(ConanFile):
             # Only the unit test suite constructs keyple-service-cpp-lib
             # types (e.g. ApduResponseAdapter) directly; the shipped library
             # itself doesn't need it.
-            self.test_requires("keyple-service-cpp-lib/3.4.1")
+            self.test_requires("keyple-service-cpp-lib/[~3.4.2]")
 
     def generate(self):
         tc = CMakeToolchain(self)
