@@ -1,0 +1,4 @@
+sources:
+  "0.2.4":
+    url: "https://github.com/eclipse-keyple/keyple-card-calypso-crypto-pki-cpp-lib/archive/refs/tags/0.2.4.tar.gz"
+    sha256: "2fc1a07651c2bf16ee0584a987b6876580555c9097e90e1f9ecae84061d86173"
