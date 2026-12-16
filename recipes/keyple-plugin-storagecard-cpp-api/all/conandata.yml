@@ -1,0 +1,4 @@
+sources:
+  "1.1.0":
+    url: "https://github.com/eclipse-keyple/keyple-plugin-storagecard-cpp-api/archive/refs/tags/1.1.0.tar.gz"
+    sha256: "d63fcf43f55aabcc32f33ef6a88b26f8f136d5d80451fab7634888edae0975c1"
