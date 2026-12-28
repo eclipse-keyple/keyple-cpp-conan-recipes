@@ -1,4 +1,4 @@
 sources:
-  "2.4.2":
-    url: "https://github.com/eclipse-keyple/keyple-util-cpp-lib/archive/refs/tags/2.4.2.tar.gz"
-    sha256: "2aa7e7a78eef88b4724c1088dfcb6a5cf95549ff26dc3eed2d2ae052ed3d18f2"
+  "2.4.3":
+    url: "https://github.com/eclipse-keyple/keyple-util-cpp-lib/archive/refs/tags/2.4.3.tar.gz"
+    sha256: "6cd5648b42207bbe0e4f74fe4195d2b6ce77badd575d6691266015b0511b30ea"
